@@ -47,7 +47,7 @@ func (p *Proxy) HttpHandler() (string, http.Handler) {
 func (p *Proxy) proxy(w http.ResponseWriter, r *http.Request) {
 	l := log.WithField("path", r.URL.Path)
 	path := strings.TrimSuffix(strings.TrimPrefix(r.URL.Path, "/"), "/")
-	if p.webMode && path == "" {
+	if path == "" {
 		p.handleIndexPage(w, r, "")
 		return
 	}
@@ -58,7 +58,7 @@ func (p *Proxy) proxy(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	if attrs == nil {
+	if attrs == nil || attrs.IsDirectory {
 		p.handleNotFoundPage(w, r)
 		return
 	}
